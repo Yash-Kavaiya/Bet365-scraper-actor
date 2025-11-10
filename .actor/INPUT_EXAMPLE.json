@@ -1,0 +1,20 @@
+{
+  "sports": ["football", "basketball", "tennis"],
+  "leagues": ["Premier League", "Champions League", "NBA"],
+  "betTypes": ["1X2", "Over/Under"],
+  "matchStatus": ["live", "upcoming"],
+  "maxMatches": 50,
+  "includeHistoricalData": true,
+  "scrapingMethod": "hybrid",
+  "maxConcurrency": 5,
+  "delayBetweenRequests": 2000,
+  "proxyConfiguration": {
+    "useApifyProxy": true,
+    "apifyProxyGroups": ["RESIDENTIAL"]
+  },
+  "outputFormat": {
+    "includeUrl": true,
+    "includeTimestamp": true,
+    "flattenMarkets": false
+  }
+}

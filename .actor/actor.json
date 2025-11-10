@@ -1,0 +1,66 @@
+{
+  "actorSpecification": 1,
+  "name": "bet365-api-actor",
+  "title": "Bet365 API Actor",
+  "description": "Automates extraction of real-time odds, match details, and betting market data from Bet365 across multiple sports including football, basketball, tennis, and horse racing.",
+  "version": "1.0.0",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Bet365 Betting Data",
+      "views": {
+        "overview": {
+          "title": "Overview",
+          "transformation": {
+            "fields": [
+              "matchId",
+              "sport",
+              "league",
+              "teams",
+              "datetime",
+              "status",
+              "markets"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "matchId": {
+                "label": "Match ID",
+                "format": "text"
+              },
+              "sport": {
+                "label": "Sport",
+                "format": "text"
+              },
+              "league": {
+                "label": "League",
+                "format": "text"
+              },
+              "teams": {
+                "label": "Teams",
+                "format": "array"
+              },
+              "datetime": {
+                "label": "Date & Time",
+                "format": "date"
+              },
+              "status": {
+                "label": "Status",
+                "format": "text"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "./Dockerfile",
+  "readme": "./README.md",
+  "categories": [
+    "SPORTS",
+    "LEAD_GENERATION",
+    "DEVELOPER_TOOLS"
+  ]
+}
