@@ -1,0 +1,131 @@
+{
+  "title": "Bet365 API Actor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sports": {
+      "title": "Sports to Scrape",
+      "type": "array",
+      "description": "Select which sports to scrape data from",
+      "editor": "select",
+      "default": ["football", "basketball", "tennis"],
+      "items": {
+        "type": "string",
+        "enum": [
+          "football",
+          "basketball",
+          "tennis",
+          "horse-racing",
+          "ice-hockey",
+          "baseball",
+          "american-football",
+          "cricket",
+          "volleyball",
+          "handball"
+        ]
+      }
+    },
+    "leagues": {
+      "title": "Specific Leagues (Optional)",
+      "type": "array",
+      "description": "Filter by specific leagues or competitions (e.g., 'Premier League', 'NBA', 'Champions League'). Leave empty for all leagues.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      }
+    },
+    "betTypes": {
+      "title": "Bet Market Types",
+      "type": "array",
+      "description": "Select which betting markets to extract",
+      "editor": "select",
+      "default": ["1X2", "Over/Under"],
+      "items": {
+        "type": "string",
+        "enum": [
+          "1X2",
+          "Over/Under",
+          "Handicap",
+          "Both Teams to Score",
+          "Correct Score",
+          "Half Time/Full Time",
+          "Double Chance",
+          "Draw No Bet"
+        ]
+      }
+    },
+    "matchStatus": {
+      "title": "Match Status",
+      "type": "array",
+      "description": "Filter matches by their status",
+      "editor": "select",
+      "default": ["live", "upcoming"],
+      "items": {
+        "type": "string",
+        "enum": ["live", "upcoming", "finished"]
+      }
+    },
+    "maxMatches": {
+      "title": "Maximum Matches per Sport",
+      "type": "integer",
+      "description": "Maximum number of matches to scrape per sport (for cost control)",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 500
+    },
+    "includeHistoricalData": {
+      "title": "Include Historical Odds",
+      "type": "boolean",
+      "description": "Track odds changes over time (useful for scheduled runs)",
+      "default": true
+    },
+    "proxyConfiguration": {
+      "title": "Proxy Configuration",
+      "type": "object",
+      "description": "Proxy settings for bypassing geo-restrictions and avoiding blocks",
+      "editor": "proxy",
+      "default": {
+        "useApifyProxy": true,
+        "apifyProxyGroups": ["RESIDENTIAL"]
+      }
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of concurrent requests (lower = safer from detection)",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "scrapingMethod": {
+      "title": "Scraping Method",
+      "type": "string",
+      "description": "Choose between API-first (faster) or browser-based (more reliable but slower)",
+      "editor": "select",
+      "default": "api",
+      "enum": ["api", "browser", "hybrid"],
+      "enumTitles": ["API Only (Fast)", "Browser Only (Reliable)", "Hybrid (API with Browser Fallback)"]
+    },
+    "delayBetweenRequests": {
+      "title": "Delay Between Requests (ms)",
+      "type": "integer",
+      "description": "Delay in milliseconds between requests to avoid detection",
+      "default": 2000,
+      "minimum": 500,
+      "maximum": 10000
+    },
+    "outputFormat": {
+      "title": "Output Format Preferences",
+      "type": "object",
+      "description": "Configure how data should be formatted in the output",
+      "editor": "json",
+      "default": {
+        "includeUrl": true,
+        "includeTimestamp": true,
+        "flattenMarkets": false
+      }
+    }
+  },
+  "required": ["sports"]
+}
